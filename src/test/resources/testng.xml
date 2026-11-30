@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<suite name="SauceDemo Test Suite">
+    <test name="Positive Login Tests">
+        <groups>
+            <run>
+                <include name="Positive"/>
+                <include name="Negative"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="tests.LoginTest" />
+        </classes>
+    </test>
+</suite>
