@@ -1,40 +1,47 @@
+
 package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import utils.WaitUtils;
 
 public class CartPage {
+
     private WebDriver driver;
-    private WebDriverWait wait;
+    private WaitUtils waitUtils;
 
-   private By cartIcon = By.className("shopping_cart_link");
-   private By cartProductName = By.className("inventory_item_name");
-   private By checkoutButton = By.xpath("//button[@id='checkout']");
+    private By cartIcon = By.className("shopping_cart_link");
+    private By cartProductName = By.className("inventory_item_name");
+    private By checkoutButton = By.id("checkout");
+    private By pageTitle = By.className("title");
 
-    public CartPage(WebDriver driver,WebDriverWait wait){
+    public CartPage(WebDriver driver, WaitUtils waitUtils) {
         this.driver = driver;
-        this.wait = wait;
-    }
-    public void openCart(){
-        wait.until(ExpectedConditions.elementToBeClickable(cartIcon))
-                .click();
+        this.waitUtils = waitUtils;
     }
 
-    public String getCartProductName(){
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(cartProductName))
-                .getText();
+    public void openCart() {
+        waitUtils.waitForElementClickable(cartIcon);
+        driver.findElement(cartIcon).click();
     }
+
+    public String getCartProductName() {
+        waitUtils.waitForElementVisible(cartProductName);
+
+        return driver.findElement(cartProductName).getText();
+    }
+
     // Click Checkout button
-    public void openCheckoutPage(){
-        wait.until(ExpectedConditions.elementToBeClickable(checkoutButton))
-                .click();
+    public void openCheckoutPage() {
+        waitUtils.waitForElementClickable(checkoutButton);
+        driver.findElement(checkoutButton).click();
     }
+
     // Verify Checkout Information page
-    public boolean isCheckoutInformationDisplayed(){
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("title")))
+    public boolean isCheckoutInformationDisplayed() {
+        waitUtils.waitForElementVisible(pageTitle);
+
+        return driver.findElement(pageTitle)
                 .getText().equals("Checkout: Your Information");
     }
-
 }

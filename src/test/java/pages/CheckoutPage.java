@@ -1,98 +1,111 @@
-package pages;
 
+package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import utils.WaitUtils;
 
 public class CheckoutPage {
+
     private WebDriver driver;
-    private WebDriverWait wait;
+    private WaitUtils waitUtils;
 
     private By pageTitle = By.className("title");
     private By firstNameField = By.id("first-name");
     private By lastNameField = By.id("last-name");
     private By zipCodeField = By.id("postal-code");
     private By continueBtn = By.id("continue");
+
     private By overviewProductName = By.className("inventory_item_name");
-    private By paymentInfo = By.className("summary_value_label");
-    private By shippingInfo = By.className("summary_value_label");
+
+    private By paymentInfo =
+            By.xpath("(//div[@class='summary_value_label'])[1]");
+
+    private By shippingInfo =
+            By.xpath("(//div[@class='summary_value_label'])[2]");
+
     private By totalLabel = By.className("summary_total_label");
-    private By finishBtn = By.xpath("//button[@id='finish']");
-    private By completeHeader = By.xpath("//h2[normalize-space()='Thank you for your order!']");
 
+    private By finishBtn = By.id("finish");
 
-    public CheckoutPage(WebDriver driver,WebDriverWait wait){
+    private By completeHeader =
+            By.xpath("//h2[normalize-space()='Thank you for your order!']");
+
+    public CheckoutPage(WebDriver driver, WaitUtils waitUtils) {
         this.driver = driver;
-        this.wait = wait;
+        this.waitUtils = waitUtils;
     }
 
-    public boolean isCheckoutInformationDisplayed(){
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(pageTitle))
+    public boolean isCheckoutInformationDisplayed() {
+        waitUtils.waitForElementVisible(pageTitle);
+
+        return driver.findElement(pageTitle)
                 .getText().equals("Checkout: Your Information");
     }
-    public void enterFirstName(String firstName){
-        wait.until(ExpectedConditions.visibilityOfElementLocated(firstNameField))
-                .sendKeys(firstName);
+
+    public void enterFirstName(String firstName) {
+        waitUtils.waitForElementVisible(firstNameField);
+        driver.findElement(firstNameField).sendKeys(firstName);
     }
-    public void enterLastName(String lastName){
-        wait.until(ExpectedConditions.visibilityOfElementLocated(lastNameField))
-                .sendKeys(lastName);
+
+    public void enterLastName(String lastName) {
+        waitUtils.waitForElementVisible(lastNameField);
+        driver.findElement(lastNameField).sendKeys(lastName);
     }
-    public void enterZipcode(String zipCode){
-        wait.until(ExpectedConditions.visibilityOfElementLocated(zipCodeField))
-                .sendKeys(zipCode);
+
+    public void enterZipcode(String zipCode) {
+        waitUtils.waitForElementVisible(zipCodeField);
+        driver.findElement(zipCodeField).sendKeys(zipCode);
     }
-    public void clickContinueBtn(){
-        wait.until(ExpectedConditions.elementToBeClickable(continueBtn))
-                .click();
+
+    public void clickContinueBtn() {
+        waitUtils.waitForElementClickable(continueBtn);
+        driver.findElement(continueBtn).click();
 
         System.out.println("Continue button clicked");
     }
-    public boolean isCheckoutOverviewDisplayed(){
-       return wait.until(
-               ExpectedConditions.visibilityOfElementLocated(pageTitle)
-               )
+
+    public boolean isCheckoutOverviewDisplayed() {
+        waitUtils.waitForElementVisible(pageTitle);
+
+        return driver.findElement(pageTitle)
                 .getText().equals("Checkout: Overview");
     }
-    public String getOverviewProductName(){
-       return  wait.until(ExpectedConditions.visibilityOfElementLocated(overviewProductName))
-               .getText();
+
+    public String getOverviewProductName() {
+        waitUtils.waitForElementVisible(overviewProductName);
+
+        return driver.findElement(overviewProductName).getText();
     }
+
     public String getPaymentInfo() {
-        return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        By.xpath("(//div[@class='summary_value_label'])[1]")
-                )
-        ).getText();
+        waitUtils.waitForElementVisible(paymentInfo);
+
+        return driver.findElement(paymentInfo).getText();
     }
 
     public String getShippingInfo() {
-        return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        By.xpath("(//div[@class='summary_value_label'])[2]")
-                )
-        ).getText();
+        waitUtils.waitForElementVisible(shippingInfo);
+
+        return driver.findElement(shippingInfo).getText();
     }
 
     public String getTotal() {
-        return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(totalLabel)
-        ).getText();
+        waitUtils.waitForElementVisible(totalLabel);
+
+        return driver.findElement(totalLabel).getText();
     }
 
-    public void clickFinishBtn(){
-        wait.until(ExpectedConditions.elementToBeClickable(finishBtn))
-                .click();
+    public void clickFinishBtn() {
+        waitUtils.waitForElementClickable(finishBtn);
+        driver.findElement(finishBtn).click();
 
         System.out.println("PASS: Finish button clicked");
     }
-    public String getOrderCompleteMessage(){
-      return   wait.until(ExpectedConditions.visibilityOfElementLocated(completeHeader))
-                .getText();
+
+    public String getOrderCompleteMessage() {
+        waitUtils.waitForElementVisible(completeHeader);
+
+        return driver.findElement(completeHeader).getText();
     }
-
-
-
 }

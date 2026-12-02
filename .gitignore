@@ -37,3 +37,12 @@ build/
 
 ### Mac OS ###
 .DS_Store
+# Generated Test Reports
+reports/
+
+# Test Failure Screenshots
+screenshots/
+
+# Log Files
+*.log
+logs/
